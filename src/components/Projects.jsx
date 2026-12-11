@@ -6,7 +6,7 @@ const projectsData = [
     id: 1,
     title: 'ATC Academy',
     shortDesc: 'LMS & Student Management System',
-    longDesc: 'A comprehensive multi-tenant platform for training centers featuring automated grading, course management, role-based dashboards and interactive portals.',
+    longDesc: 'A multi-tenant academic management platform for a multi-branch academy, with fully isolated data per branch, role-based dashboards for 5 user types (owners, admins, teachers, accountants, students), and modules for courses, scheduling, attendance, financial tracking and real-time notifications.',
     images: [
       '/projects/Atc/Home.png',
       '/projects/Atc/Dashbord.png',
@@ -17,7 +17,7 @@ const projectsData = [
     techStack: ['React.js', 'Node.js', 'MySQL', 'Socket.io', 'VPS / JWT'],
     categories: ['Full Stack'],
     demoLink: 'https://lms-atc-academy.com/',
-    codeLink: '#'
+    codeLink: 'https://github.com/islamsaeed597/ats-academic-erp'
   },
   {
     id: 2,
@@ -35,8 +35,8 @@ const projectsData = [
     stats: '2,000+ Customers',
     techStack: ['React.js', 'Express.js', 'MySQL', 'JWT', 'Socket.io', 'VPS'],
     categories: ['Full Stack', 'E-Commerce'],
-    demoLink: 'https://sheshine.up.railway.app/',
-    codeLink: '#'
+    demoLink: '',
+    codeLink: 'https://github.com/islamsaeed597/sheshine'
   },
   {
     id: 3,
@@ -54,20 +54,20 @@ const projectsData = [
     stats: '40% Faster APIs',
     techStack: ['React.js', 'Node.js', 'Socket.io', 'Gemini AI', 'OCR'],
     categories: ['SaaS', 'Full Stack'],
-    demoLink: '#',
+    demoLink: '',
     codeLink: 'https://github.com/islamsaeed597/Rently'
   },
   {
     id: 4,
     title: 'De7ket-baby',
     shortDesc: 'E-Commerce Platform',
-    longDesc: 'Full-stack e-commerce platform with an admin dashboard for managing products, responsive UI, and live chat features.',
+    longDesc: 'Full-stack e-commerce store with an admin dashboard for products, orders and customers, plus payment integration, live chat and a responsive UI.',
     images: ['https://lh3.googleusercontent.com/aida-public/AB6AXuAidyl663d9p4b12-V2fuA6M3G-D_U_wGBEP459iGKevaeskkxBGlG_YqdWNbO3N0J1cN1bkJKy0qkfL4J7QiS-A-X-GzJdLOFhBNaZgRavfqljHHll8o8jCmYxEQH6HAI23GCl1RunkH-5ZM6IohsSnpq992McVf_Xjvg58plfb7DziiS0fqqiO85zrLFfo5D6BnQECBTioRpRId2zN5EZyxzt9fBwmI4ct6ZimQ5gwE_D8LJD_tWRCsRwX40ATUT8ruw-HZIoE4gO'],
-    stats: 'Global Reach',
+    stats: 'Payments + Live Chat',
     techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
     categories: ['E-Commerce'],
-    demoLink: '#',
-    codeLink: '#'
+    demoLink: '',
+    codeLink: 'https://github.com/islamsaeed597/de7ket-baby'
   },
   {
     id: 5,
@@ -195,9 +195,16 @@ const ProjectCard = ({ project }) => {
           ))}
         </div>
         <div className="flex gap-4 pt-4 border-t border-outline-variant mt-auto">
-          <a href={project.demoLink} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-fixed transition-colors">
-            <span className="material-symbols-outlined scale-75">language</span> Live Demo
-          </a>
+          {project.demoLink && (
+            <a href={project.demoLink} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-fixed transition-colors">
+              <span className="material-symbols-outlined scale-75">language</span> Live Demo
+            </a>
+          )}
+          {project.codeLink && (
+            <a href={project.codeLink} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-bold text-secondary hover:text-primary-fixed transition-colors">
+              <span className="material-symbols-outlined scale-75">code</span> {project.categories.includes('Front-end') ? 'Source Code' : 'Case Study'}
+            </a>
+          )}
         </div>
       </div>
     </motion.div>

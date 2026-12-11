@@ -6,9 +6,9 @@ const Terminal = () => {
   useEffect(() => {
     const codeText = `const eslam = {
   role: 'Full Stack Developer',
-  stack: ['React', 'Node.js', 'MySQL', 'MongoDB', 'Firebase'],
+  stack: ['React', 'Node.js', 'Express', 'MySQL', 'MongoDB'],
   deployed: 4,
-  users: '10,000+',
+  users: '7,000+',
   available: true
 };
 

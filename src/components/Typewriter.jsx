@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 
 const texts = [
   "Full Stack Developer",
-  "React.js & Node.js Expert",
-  "Architecting Scalable Systems"
+  "React.js & Node.js Developer",
+  "Shipping Production Web Apps"
 ];
 
 const Typewriter = () => {

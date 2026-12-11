@@ -1,4 +1,14 @@
 import React from 'react';
+
+const EMAIL = 'islamsaeed597@gmail.com';
+
+const handleSubmit = (e) => {
+  e.preventDefault();
+  const data = new FormData(e.currentTarget);
+  const subject = `Portfolio inquiry from ${data.get('name')}`;
+  const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
 import ScrollReveal from './ScrollReveal';
 
 const Contact = () => {
@@ -7,14 +17,9 @@ const Contact = () => {
       <ScrollReveal className="max-w-container-max mx-auto max-w-2xl text-center space-y-12">
         <div className="space-y-4">
           <h2 className="font-display-lg text-headline-md text-on-background">Initiate Contact</h2>
-          <p className="text-on-surface-variant font-body-md">Ready for a new project or architectural consultation?</p>
+          <p className="text-on-surface-variant font-body-md">Open to full stack roles (onsite in Cairo or remote) and select freelance projects.</p>
         </div>
-        {/* Update 'YOUR_FORMSPREE_ID' below with your actual form ID from formspree.io */}
-        <form 
-          className="glass-card p-8 rounded-2xl space-y-6 text-left" 
-          action="https://formspree.io/f/YOUR_FORMSPREE_ID" 
-          method="POST"
-        >
+        <form className="glass-card p-8 rounded-2xl space-y-6 text-left" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <label className="font-code-snippet text-xs text-primary ml-1">USER_NAME</label>

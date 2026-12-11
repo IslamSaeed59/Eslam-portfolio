@@ -15,11 +15,13 @@ const Experience = () => {
             <div className="md:w-5/12 ml-12 md:ml-0 glass-card p-6 rounded-xl order-2 md:order-1 hover:border-primary transition-all">
               <span className="text-xs font-code-snippet text-primary">Jun 2024 - Present</span>
               <h3 className="font-headline-sm text-on-background mt-1">Freelance Full Stack Developer</h3>
-              <p className="text-on-surface-variant text-sm mb-4">ICT Academy</p>
+              <p className="text-on-surface-variant text-sm mb-4">Self-employed (Multiple Clients)</p>
               <ul className="text-sm text-on-surface-variant space-y-2 list-disc list-inside">
                 <li>Architected and deployed 4 production-grade full-stack applications serving a combined 7,000+ active users.</li>
                 <li>Designed RESTful APIs with JWT authentication, RBAC, and real-time Socket.io communication.</li>
-                <li>Managed full VPS deployment lifecycle including server config, SSL, and ongoing maintenance.</li>
+                <li>Integrated the Fawry payment gateway, a Google Gemini–powered assistant, and Cloudinary media uploads.</li>
+                <li>Cut average API response time by ~40% on a live marketplace through indexing and server-side pagination.</li>
+                <li>Managed full VPS deployment lifecycle (Nginx, PM2, SSL), server configuration, and ongoing maintenance.</li>
               </ul>
             </div>
             <div className="absolute left-0 md:left-1/2 top-4 md:top-auto md:-translate-x-1/2 w-10 h-10 rounded-full bg-background border-4 border-primary z-10 flex items-center justify-center order-1 md:order-2">
@@ -36,11 +38,11 @@ const Experience = () => {
             </div>
             <div className="md:w-5/12 ml-12 md:ml-0 glass-card p-6 rounded-xl hover:border-secondary transition-all">
               <span className="text-xs font-code-snippet text-secondary">Jan 2025 - Present</span>
-              <h3 className="font-headline-sm text-on-background mt-1">Programming & AI Instructor</h3>
-              <p className="text-on-surface-variant text-sm mb-4">Creative Interactive School</p>
+              <h3 className="font-headline-sm text-on-background mt-1">ICT & Programming Teacher | School Systems Administrator</h3>
+              <p className="text-on-surface-variant text-sm mb-4">Creatives International Schools</p>
               <ul className="text-sm text-on-surface-variant space-y-2 list-disc list-inside">
-                <li>Deliver practical programming and AI training sessions covering React.js and web fundamentals.</li>
-                <li>Simplified complex concepts to increase student engagement via hands-on coding exercises.</li>
+                <li>Teach ICT and Computer Science (Python, web development, AP Computer Science) to Grades 7, 10, 11, and 12 in the American Diploma program; designed the programming curriculum.</li>
+                <li>Since Dec 2025, administer the school's EduPage platform end to end and provide technical support and training to staff.</li>
               </ul>
             </div>
           </div>

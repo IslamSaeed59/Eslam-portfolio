@@ -10,7 +10,7 @@ const Hero = () => {
         {/* Hero Content */}
         <ScrollReveal className="lg:col-span-7 space-y-8">
           <div className="space-y-4">
-            <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase">Senior Full Stack Developer</span>
+            <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase">Full Stack Developer</span>
             <h1 className="font-display-lg text-display-lg text-on-background leading-tight">
               Eslam Saeed
             </h1>
@@ -19,8 +19,8 @@ const Hero = () => {
             </div>
           </div>
           <p className="font-body-lg text-on-surface-variant max-w-xl">
-            Full Stack Developer with 3+ years of experience building production-grade applications serving 10,000+ active users. 
-            Specializing in scalable React architectures, robust Node.js backends, and mentoring the next generation of developers (550+ students trained).
+            Full Stack Developer with 2+ years of freelance experience shipping 4 production web applications that serve 7,000+ active users.
+            I build end to end with React.js, Node.js/Express.js and MySQL/MongoDB — from database design and REST APIs to Linux VPS deployment — and I've taught programming to 550+ students.
           </p>
           <div className="flex flex-wrap gap-4">
             <a href="#projects" className="bg-primary-container text-on-primary-container px-8 py-4 rounded-lg font-bold flex items-center gap-2 hover:shadow-[0_0_20px_rgba(0,245,212,0.4)] transition-all cursor-pointer">
