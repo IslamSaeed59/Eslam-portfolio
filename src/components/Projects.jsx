@@ -42,20 +42,85 @@ const projectsData = [
     id: 3,
     title: 'Rently',
     shortDesc: 'Smart Rental Platform',
-    longDesc: 'A modern, full-stack rental marketplace platform designed to connect renters and owners. It features Smart KYC with automated Egyptian National ID verification using OCR, an AI chatbot powered by Gemini, real-time chat via WebSockets, and advanced database optimization reducing API response times by ~40%.',
+    longDesc: 'A modern, full-stack rental marketplace platform designed to connect renters and owners. It features Smart KYC with automated Egyptian National ID verification using OCR, an AI chatbot powered by Gemini, real-time chat via WebSockets, and advanced database optimization reducing API response times by ~40%. The live demo has one-click logins and simulates the ID check.',
     images: [
-      '/projects/Rently/Login.png',
-      '/projects/Rently/OTB.png',
-      '/projects/Rently/Home.png',
-      '/projects/Rently/Proudct.png',
-      '/projects/Rently/Notifcations.png',
-      '/projects/Rently/wallet.png'
+      '/projects/Rently/live-home.webp',
+      '/projects/Rently/live-search.webp',
+      '/projects/Rently/live-product.webp',
+      '/projects/Rently/live-login.webp'
     ],
     stats: '40% Faster APIs',
     techStack: ['React.js', 'Node.js', 'Socket.io', 'Gemini AI', 'OCR'],
     categories: ['SaaS', 'Full Stack'],
-    demoLink: '',
+    demoLink: 'https://rently-marketplace.vercel.app',
     codeLink: 'https://github.com/islamsaeed597/Rently'
+  },
+  {
+    id: 7,
+    title: 'Mizan POS',
+    shortDesc: 'Point of Sale & Inventory',
+    longDesc: 'An Arabic, right-to-left point of sale for a small grocery shop. Sell by search or barcode, track shelf and carton stock, take full or partial returns, keep customer and supplier balances, and read sales and profit reports. The demo saves your changes in the browser.',
+    images: [
+      '/projects/Mizan/dashboard.webp',
+      '/projects/Mizan/pos.webp',
+      '/projects/Mizan/inventory.webp',
+      '/projects/Mizan/reports.webp'
+    ],
+    stats: 'Arabic RTL',
+    techStack: ['React.js', 'React Router', 'Tailwind CSS', 'Chart.js'],
+    categories: ['Front-end'],
+    demoLink: 'https://mizan-pos-app.vercel.app',
+    codeLink: 'https://github.com/islamsaeed597/mizan-pos'
+  },
+  {
+    id: 8,
+    title: 'Hamaad Logistics',
+    shortDesc: 'Delivery Management Dashboard',
+    longDesc: 'An Arabic operations dashboard for a local courier company, with a separate portal for merchants. Create and assign shipments, manage couriers, follow the fleet on a map, track a waybill and read revenue charts. The demo saves your changes in the browser.',
+    images: [
+      '/projects/Hamaad/admin.webp',
+      '/projects/Hamaad/map.webp',
+      '/projects/Hamaad/analytics.webp'
+    ],
+    stats: 'Fleet Map',
+    techStack: ['React.js', 'Leaflet', 'Recharts', 'Tailwind CSS'],
+    categories: ['Front-end'],
+    demoLink: 'https://hamaad-logistics.vercel.app',
+    codeLink: 'https://github.com/islamsaeed597/hamaad-logistics'
+  },
+  {
+    id: 9,
+    title: 'SORA Stays',
+    shortDesc: 'Home Booking Site',
+    longDesc: 'A booking site for architect-designed homes. Guests search, filter and compare stays, then book dates with the total worked out as they choose. An admin area covers homes, reservations and payments. The demo saves your changes in the browser.',
+    images: [
+      '/projects/Sora/home.webp',
+      '/projects/Sora/properties.webp',
+      '/projects/Sora/property.webp',
+      '/projects/Sora/admin.webp'
+    ],
+    stats: 'Guest + Admin',
+    techStack: ['React.js', 'React Router', 'Tailwind CSS'],
+    categories: ['Front-end'],
+    demoLink: 'https://sora-stays-app.vercel.app',
+    codeLink: 'https://github.com/islamsaeed597/sora-stays'
+  },
+  {
+    id: 10,
+    title: 'KOVA / 26',
+    shortDesc: 'Online Clothing Store',
+    longDesc: 'A clothing store with the full shopping flow: catalogue filters, sizes and colours, favourites, promo codes, checkout and order tracking, plus an admin area for products and orders. The demo saves your changes in the browser.',
+    images: [
+      '/projects/Kova/home.webp',
+      '/projects/Kova/catalog.webp',
+      '/projects/Kova/product.webp',
+      '/projects/Kova/admin.webp'
+    ],
+    stats: 'Full Checkout',
+    techStack: ['React.js', 'Redux Toolkit', 'React Router', 'Tailwind CSS'],
+    categories: ['Front-end', 'E-Commerce'],
+    demoLink: 'https://kova-store-app.vercel.app',
+    codeLink: 'https://github.com/islamsaeed597/kova-store'
   },
   {
     id: 4,
