@@ -7,11 +7,24 @@ const jobs = [
     role: 'Freelance Full Stack Developer',
     place: 'Self-employed, multiple clients',
     points: [
-      'Architected and deployed 4 production-grade full-stack applications serving a combined 7,000+ active users.',
-      'Designed RESTful APIs with JWT authentication, RBAC, and real-time Socket.io communication.',
-      'Integrated the Fawry payment gateway, a Google Gemini–powered assistant, and Cloudinary media uploads.',
-      'Cut average API response time by ~40% on a live marketplace through indexing and server-side pagination.',
-      'Managed the full VPS deployment lifecycle (Nginx, PM2, SSL), server configuration, and ongoing maintenance.',
+      'Built 8 full-stack web apps for education, e-commerce, rentals, retail and delivery. Four run in production, with 7,000+ active users combined.',
+      {
+        lead: 'ATC Academy:',
+        text: 'a platform for a multi-branch academy with 5,000+ users, separate data for each branch and dashboards for 5 roles.',
+      },
+      {
+        lead: 'Rently:',
+        text: 'a rental marketplace with live chat, a Google Gemini assistant and national ID checks. Indexing and server-side pagination cut average API response time by ~40%.',
+      },
+      {
+        lead: 'Sheshinstor, KOVA, De7ket-baby and SORA Stays:',
+        text: 'three online stores and a home-booking site, each with its own admin area.',
+      },
+      {
+        lead: 'Mizan POS and Hamaad Logistics:',
+        text: 'Arabic business systems. One runs shop sales, stock and profit reports; the other handles shipments, couriers and merchants.',
+      },
+      'Handle each project end to end: database design, REST APIs, JWT login and user roles, Fawry payments, and VPS deployment with Nginx, PM2 and SSL.',
     ],
   },
   {
@@ -53,9 +66,10 @@ const Experience = () => (
             <h3 className="font-display text-2xl leading-snug md:text-3xl">{job.role}</h3>
             <ul className="mt-5 space-y-3 text-muted">
               {job.points.map((point) => (
-                <li key={point} className="relative pl-5 leading-relaxed">
+                <li key={point.lead ?? point} className="relative pl-5 leading-relaxed">
                   <span className="absolute left-0 top-[0.7em] h-px w-2.5 bg-accent" />
-                  {point}
+                  {point.lead && <span className="font-medium text-fg">{point.lead} </span>}
+                  {point.text ?? point}
                 </li>
               ))}
             </ul>
