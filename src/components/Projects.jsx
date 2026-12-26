@@ -59,7 +59,7 @@ const projectsData = [
     id: 7,
     title: 'Mizan POS',
     shortDesc: 'Point of Sale & Inventory',
-    longDesc: 'An Arabic, right-to-left point of sale for a small grocery shop. Sell by search or barcode, track shelf and carton stock, take full or partial returns, keep customer and supplier balances, and read sales and profit reports. The demo saves your changes in the browser.',
+    longDesc: 'An Arabic, right-to-left point of sale for a small grocery shop. Sell by search or barcode, track shelf and carton stock, take full or partial returns, keep customer and supplier balances, and read sales and profit reports.',
     images: [
       '/projects/Mizan/dashboard.webp',
       '/projects/Mizan/pos.webp',
@@ -68,15 +68,16 @@ const projectsData = [
     ],
     stats: 'Arabic RTL',
     techStack: ['React.js', 'React Router', 'Tailwind CSS', 'Chart.js'],
-    categories: ['Front-end'],
+    categories: ['Full Stack'],
     demoLink: 'https://mizan-pos-app.vercel.app',
-    codeLink: 'https://github.com/islamsaeed597/mizan-pos'
+    codeLink: 'https://github.com/islamsaeed597/mizan-pos',
+    codeLabel: 'Source Code'
   },
   {
     id: 8,
     title: 'Hamaad Logistics',
     shortDesc: 'Delivery Management Dashboard',
-    longDesc: 'An Arabic operations dashboard for a local courier company, with a separate portal for merchants. Create and assign shipments, manage couriers, follow the fleet on a map, track a waybill and read revenue charts. The demo saves your changes in the browser.',
+    longDesc: 'An Arabic operations dashboard for a local courier company, with a separate portal for merchants. Create and assign shipments, manage couriers, follow the fleet on a map, track a waybill and read revenue charts.',
     images: [
       '/projects/Hamaad/admin.webp',
       '/projects/Hamaad/map.webp',
@@ -84,15 +85,16 @@ const projectsData = [
     ],
     stats: 'Fleet Map',
     techStack: ['React.js', 'Leaflet', 'Recharts', 'Tailwind CSS'],
-    categories: ['Front-end'],
+    categories: ['Full Stack'],
     demoLink: 'https://hamaad-logistics.vercel.app',
-    codeLink: 'https://github.com/islamsaeed597/hamaad-logistics'
+    codeLink: 'https://github.com/islamsaeed597/hamaad-logistics',
+    codeLabel: 'Source Code'
   },
   {
     id: 9,
     title: 'SORA Stays',
     shortDesc: 'Home Booking Site',
-    longDesc: 'A booking site for architect-designed homes. Guests search, filter and compare stays, then book dates with the total worked out as they choose. An admin area covers homes, reservations and payments. The demo saves your changes in the browser.',
+    longDesc: 'A booking site for architect-designed homes. Guests search, filter and compare stays, then book dates with the total worked out as they choose. An admin area covers homes, reservations and payments.',
     images: [
       '/projects/Sora/home.webp',
       '/projects/Sora/properties.webp',
@@ -100,16 +102,17 @@ const projectsData = [
       '/projects/Sora/admin.webp'
     ],
     stats: 'Guest + Admin',
-    techStack: ['React.js', 'React Router', 'Tailwind CSS'],
-    categories: ['Front-end'],
+    techStack: ['React.js', 'React Router', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
+    categories: ['Full Stack'],
     demoLink: 'https://sora-stays-app.vercel.app',
-    codeLink: 'https://github.com/islamsaeed597/sora-stays'
+    codeLink: 'https://github.com/islamsaeed597/sora-stays',
+    codeLabel: 'Source Code'
   },
   {
     id: 10,
     title: 'KOVA / 26',
     shortDesc: 'Online Clothing Store',
-    longDesc: 'A clothing store with the full shopping flow: catalogue filters, sizes and colours, favourites, promo codes, checkout and order tracking, plus an admin area for products and orders. The demo saves your changes in the browser.',
+    longDesc: 'A clothing store with the full shopping flow: catalogue filters, sizes and colours, favourites, promo codes, checkout and order tracking, plus an admin area for products and orders.',
     images: [
       '/projects/Kova/home.webp',
       '/projects/Kova/catalog.webp',
@@ -117,10 +120,11 @@ const projectsData = [
       '/projects/Kova/admin.webp'
     ],
     stats: 'Full Checkout',
-    techStack: ['React.js', 'Redux Toolkit', 'React Router', 'Tailwind CSS'],
-    categories: ['Front-end', 'E-Commerce'],
+    techStack: ['React.js', 'Redux Toolkit', 'React Router', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Cloudinary'],
+    categories: ['Full Stack', 'E-Commerce'],
     demoLink: 'https://kova-store-app.vercel.app',
-    codeLink: 'https://github.com/islamsaeed597/kova-store'
+    codeLink: 'https://github.com/islamsaeed597/kova-store',
+    codeLabel: 'Source Code'
   },
   {
     id: 4,
@@ -267,7 +271,7 @@ const ProjectCard = ({ project }) => {
           )}
           {project.codeLink && (
             <a href={project.codeLink} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-bold text-secondary hover:text-primary-fixed transition-colors">
-              <span className="material-symbols-outlined scale-75">code</span> {project.categories.includes('Front-end') ? 'Source Code' : 'Case Study'}
+              <span className="material-symbols-outlined scale-75">code</span> {project.codeLabel || (project.categories.includes('Front-end') ? 'Source Code' : 'Case Study')}
             </a>
           )}
         </div>
