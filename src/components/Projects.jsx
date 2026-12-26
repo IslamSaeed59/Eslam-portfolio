@@ -242,7 +242,7 @@ const ProjectCard = ({ project }) => {
         )}
       </div>
       <div className="p-8 space-y-6 flex-grow flex flex-col">
-        <div className="flex justify-between items-start gap-4">
+        <div className="flex flex-col sm:flex-row sm:justify-between items-start gap-2 sm:gap-4">
           <div>
             <h3 className="font-headline-sm text-headline-sm text-on-background">{project.title}</h3>
             <p className="font-body-md text-on-surface-variant">{project.shortDesc}</p>

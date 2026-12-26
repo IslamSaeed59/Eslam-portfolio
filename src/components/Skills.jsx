@@ -71,15 +71,15 @@ const Skills = () => {
               <div className="grid grid-cols-1 gap-3">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="material-symbols-outlined text-primary-fixed scale-75">check_circle</span>
-                  <span className="font-code-snippet text-primary-fixed">VPS & Cloud (Hostinger/Vercel/Render)</span>
+                  <span className="font-code-snippet text-primary-fixed min-w-0 [overflow-wrap:anywhere]">VPS & Cloud (Hostinger/Vercel/Render)</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <span className="material-symbols-outlined text-primary-fixed scale-75">check_circle</span>
-                  <span className="font-code-snippet text-primary-fixed">RBAC, OTP & Payment Integration</span>
+                  <span className="font-code-snippet text-primary-fixed min-w-0 [overflow-wrap:anywhere]">RBAC, OTP & Payment Integration</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <span className="material-symbols-outlined text-primary-fixed scale-75">check_circle</span>
-                  <span className="font-code-snippet text-primary-fixed">Fawry Payments, Firebase & Cloudinary</span>
+                  <span className="font-code-snippet text-primary-fixed min-w-0 [overflow-wrap:anywhere]">Fawry Payments, Firebase & Cloudinary</span>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 pt-2">
@@ -101,15 +101,15 @@ const Skills = () => {
               <div className="grid grid-cols-1 gap-3">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="material-symbols-outlined text-secondary scale-75">check_circle</span>
-                  <span className="font-code-snippet text-secondary">Google Gemini API (in-app customer assistant)</span>
+                  <span className="font-code-snippet text-secondary min-w-0 [overflow-wrap:anywhere]">Google Gemini API (in-app customer assistant)</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <span className="material-symbols-outlined text-secondary scale-75">check_circle</span>
-                  <span className="font-code-snippet text-secondary">OCR-based Egyptian national ID verification</span>
+                  <span className="font-code-snippet text-secondary min-w-0 [overflow-wrap:anywhere]">OCR-based Egyptian national ID verification</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <span className="material-symbols-outlined text-secondary scale-75">check_circle</span>
-                  <span className="font-code-snippet text-secondary">Academic ML foundation (Python, TensorFlow, Scikit-Learn)</span>
+                  <span className="font-code-snippet text-secondary min-w-0 [overflow-wrap:anywhere]">Academic ML foundation (Python, TensorFlow, Scikit-Learn)</span>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 pt-2">
