@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import SectionHeader from './SectionHeader';
@@ -10,10 +10,10 @@ const projectsData = [
     shortDesc: 'LMS & Student Management System',
     longDesc: 'A multi-tenant academic management platform for a multi-branch academy, with fully isolated data per branch, role-based dashboards for 5 user types (owners, admins, teachers, accountants, students), and modules for courses, scheduling, attendance, financial tracking and real-time notifications.',
     images: [
-      '/projects/Atc/Home.png',
-      '/projects/Atc/Dashbord.png',
-      '/projects/Atc/Login.png',
-      '/projects/Atc/depatments.png'
+      '/projects/Atc/Home.webp',
+      '/projects/Atc/Dashbord.webp',
+      '/projects/Atc/Login.webp',
+      '/projects/Atc/depatments.webp'
     ],
     stats: '5,000+ users',
     techStack: ['React.js', 'Node.js', 'MySQL', 'Socket.io', 'VPS / JWT'],
@@ -27,12 +27,12 @@ const projectsData = [
     shortDesc: 'Comprehensive Women\'s E-Commerce',
     longDesc: 'An all-in-one e-commerce system dedicated to women\'s fashion and cosmetics. Built as a fully integrated platform, it features a robust multi-role architecture with dedicated portals and workflows for Users, Admins, and Employees.',
     images: [
-      '/projects/Sheshinstor/login.png',
-      '/projects/Sheshinstor/Hero.png',
-      '/projects/Sheshinstor/Sections.png',
-      '/projects/Sheshinstor/Proudect.png',
-      '/projects/Sheshinstor/admin.png',
-      '/projects/Sheshinstor/Loading.png'
+      '/projects/Sheshinstor/login.webp',
+      '/projects/Sheshinstor/Hero.webp',
+      '/projects/Sheshinstor/Sections.webp',
+      '/projects/Sheshinstor/Proudect.webp',
+      '/projects/Sheshinstor/admin.webp',
+      '/projects/Sheshinstor/Loading.webp'
     ],
     stats: '2,000+ customers',
     techStack: ['React.js', 'Express.js', 'MySQL', 'JWT', 'Socket.io', 'VPS'],
@@ -165,9 +165,9 @@ const projectsData = [
     shortDesc: 'Modern HTML/CSS Landing Page',
     longDesc: 'A fully responsive, clean, and modern template built with pure HTML5, CSS3, and Vanilla JavaScript, demonstrating strong foundational web design skills and pixel-perfect layout implementation.',
     images: [
-      '/projects/Leon/Home.png',
-      '/projects/Leon/servicse.png',
-      '/projects/Leon/pr.png'
+      '/projects/Leon/Home.webp',
+      '/projects/Leon/servicse.webp',
+      '/projects/Leon/pr.webp'
     ],
     stats: 'UI / UX',
     techStack: ['HTML5', 'CSS3', 'JavaScript'],
@@ -181,9 +181,9 @@ const projectsData = [
     shortDesc: 'Creative HTML/CSS Landing Page',
     longDesc: 'A responsive and elegantly designed template built with pure HTML and CSS, showcasing a keen eye for layout, typography, and modern UI/UX principles.',
     images: [
-      '/projects/Kasper/Home.png',
-      '/projects/Kasper/About.png',
-      '/projects/Kasper/skills.png'
+      '/projects/Kasper/Home.webp',
+      '/projects/Kasper/About.webp',
+      '/projects/Kasper/skills.webp'
     ],
     stats: 'UI / UX',
     techStack: ['HTML5', 'CSS3'],
@@ -195,22 +195,61 @@ const projectsData = [
 
 const categories = ['All', 'Full Stack', 'Front-end', 'E-Commerce', 'SaaS'];
 
+const AUTOPLAY_MS = 4500;
+
 const Gallery = ({ project }) => {
-  const [index, setIndex] = useState(0);
+  const [{ index, previous }, setSlide] = useState({ index: 0, previous: null });
+  const [isPaused, setIsPaused] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef(null);
   const total = project.images.length;
-  const go = (step) => setIndex((i) => (i + step + total) % total);
+  const go = (step) =>
+    setSlide((s) => ({ index: (s.index + step + total) % total, previous: s.index }));
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), {
+      threshold: 0.4,
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Advance only while on screen and not being hovered or focused, and only
+  // once the next image has loaded, so the fade never reveals an empty box.
+  useEffect(() => {
+    if (total < 2 || isPaused || !isVisible) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const timer = setInterval(() => {
+      const next = ref.current.querySelectorAll('img')[(index + 1) % total];
+      if (document.hidden || !next.complete) return;
+      setSlide({ index: (index + 1) % total, previous: index });
+    }, AUTOPLAY_MS);
+    return () => clearInterval(timer);
+  }, [index, isPaused, isVisible, total]);
 
   return (
-    <div>
+    <div
+      ref={ref}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setIsPaused(true)}
+      onPointerLeave={() => setIsPaused(false)}
+      onFocus={(e) => e.target.matches(':focus-visible') && setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       <div className="group relative aspect-[16/10] overflow-hidden rounded-md border border-line bg-bg-soft">
-        <img
-          key={index}
-          src={project.images[index]}
-          alt={`${project.title}, screen ${index + 1} of ${total}`}
-          loading="lazy"
-          decoding="async"
-          className="animate-fade-in h-full w-full object-cover object-top"
-        />
+        {project.images.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={i === index ? `${project.title}, screen ${i + 1} of ${total}` : ''}
+            aria-hidden={i !== index}
+            loading="lazy"
+            decoding="async"
+            className={`absolute inset-0 h-full w-full object-cover object-top ${
+              i === index ? 'z-10 animate-slide-fade' : i === previous ? '' : 'opacity-0'
+            }`}
+          />
+        ))}
       </div>
 
       {total > 1 && (
