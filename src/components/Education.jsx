@@ -1,69 +1,54 @@
-
+import { Award, GraduationCap, Languages } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
+import SectionHeader from './SectionHeader';
 
-const Education = () => {
-  return (
-    <section className="py-section-gap px-gutter bg-surface-container-lowest/50">
-      <div className="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <ScrollReveal className="space-y-8">
-          <h2 className="font-display-lg text-headline-md text-on-background">Education & Certifications</h2>
-          <div className="space-y-6">
-            <div className="flex gap-4">
-              <div className="w-12 h-12 bg-primary/10 rounded flex items-center justify-center shrink-0 border border-primary/20">
-                <span className="material-symbols-outlined text-primary">school</span>
+const learning = [
+  { icon: GraduationCap, title: 'B.Sc. Artificial Intelligence', meta: 'Egyptian Russian University', year: '2024' },
+  { icon: Award, title: 'HCIA-AI Certification', meta: 'Huawei', year: '' },
+  { icon: Award, title: 'Python Programming', meta: 'HackerRank', year: '' },
+];
+
+const languages = [
+  { name: 'Arabic', level: 'Native' },
+  { name: 'English', level: 'Professional working proficiency' },
+];
+
+const Education = () => (
+  <section id="education" className="container-page py-24 md:py-36">
+    <SectionHeader index="04" label="Education" title="Study, certificates and languages." />
+
+    <div className="grid gap-16 md:grid-cols-12 md:gap-10">
+      <ScrollReveal className="md:col-span-7">
+        <ul>
+          {learning.map(({ icon: Icon, title, meta, year }) => (
+            <li key={title} className="flex items-start gap-4 border-t border-line py-6">
+              <Icon size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-accent" />
+              <div className="flex-1">
+                <h3 className="font-display text-xl">{title}</h3>
+                <p className="mt-1 text-sm text-muted">{meta}</p>
               </div>
-              <div>
-                <h4 className="font-headline-sm text-sm text-on-background">B.Sc. Artificial Intelligence</h4>
-                <p className="text-xs text-on-surface-variant font-code-snippet">Egyptian Russian University | 2024</p>
-              </div>
+              {year && <span className="font-mono text-xs text-muted">{year}</span>}
+            </li>
+          ))}
+        </ul>
+      </ScrollReveal>
+
+      <ScrollReveal className="md:col-span-5" delay={100}>
+        <div className="flex items-center gap-3 border-t border-line pt-6">
+          <Languages size={18} strokeWidth={1.5} className="text-accent" />
+          <h3 className="font-display text-xl">Languages</h3>
+        </div>
+        <dl className="mt-6 space-y-5">
+          {languages.map((l) => (
+            <div key={l.name} className="flex items-baseline justify-between gap-6 border-b border-dashed border-line pb-4">
+              <dt>{l.name}</dt>
+              <dd className="text-right font-mono text-xs text-muted">{l.level}</dd>
             </div>
-            <div className="flex gap-4">
-              <div className="w-12 h-12 bg-secondary/10 rounded flex items-center justify-center shrink-0 border border-secondary/20">
-                <span className="material-symbols-outlined text-secondary">verified</span>
-              </div>
-              <div>
-                <h4 className="font-headline-sm text-sm text-on-background">HCIA-AI Certification</h4>
-                <p className="text-xs text-on-surface-variant font-code-snippet">Huawei</p>
-              </div>
-            </div>
-            <div className="flex gap-4">
-              <div className="w-12 h-12 bg-primary-fixed/10 rounded flex items-center justify-center shrink-0 border border-primary-fixed/20">
-                <span className="material-symbols-outlined text-primary-fixed">code</span>
-              </div>
-              <div>
-                <h4 className="font-headline-sm text-sm text-on-background">Python Programming</h4>
-                <p className="text-xs text-on-surface-variant font-code-snippet">HackerRank</p>
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
-        <ScrollReveal className="space-y-8 glass rounded-2xl p-8 relative overflow-hidden flex flex-col justify-center">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
-          <h3 className="font-headline-sm text-headline-sm text-on-background relative z-10">Languages & Communication</h3>
-          <div className="space-y-6 relative z-10">
-            <div className="space-y-2">
-              <div className="flex justify-between items-center text-sm">
-                <span className="font-code-snippet text-on-surface">Arabic</span>
-                <span className="text-primary font-bold">Native</span>
-              </div>
-              <div className="h-1 bg-surface-container-highest rounded-full overflow-hidden">
-                <div className="h-full bg-primary w-full"></div>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <div className="flex justify-between items-center text-sm">
-                <span className="font-code-snippet text-on-surface">English</span>
-                <span className="text-secondary font-bold">Professional Working Proficiency</span>
-              </div>
-              <div className="h-1 bg-surface-container-highest rounded-full overflow-hidden">
-                <div className="h-full bg-secondary w-[85%]"></div>
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-};
+          ))}
+        </dl>
+      </ScrollReveal>
+    </div>
+  </section>
+);
 
 export default Education;

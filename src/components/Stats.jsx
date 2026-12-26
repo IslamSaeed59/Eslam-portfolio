@@ -1,29 +1,23 @@
-import React from 'react';
 import ScrollReveal from './ScrollReveal';
 
-const Stats = () => {
-  return (
-    <section className="py-20 px-gutter bg-surface-container-lowest/50 backdrop-blur-sm">
-      <ScrollReveal className="max-w-container-max mx-auto grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
-        <div className="space-y-2">
-          <h3 className="font-display-lg text-display-lg text-primary">2+</h3>
-          <p className="font-label-caps text-label-caps text-on-surface-variant">Years Experience</p>
+const stats = [
+  { value: '2+', label: 'Years shipping freelance work' },
+  { value: '04', label: 'Apps running in production' },
+  { value: '7k+', label: 'Active users across them' },
+  { value: '550+', label: 'Students taught to code' },
+];
+
+const Stats = () => (
+  <section className="container-page" aria-label="At a glance">
+    <ScrollReveal className="grid grid-cols-2 gap-px border-y border-line bg-line md:grid-cols-4">
+      {stats.map((s) => (
+        <div key={s.label} className="bg-bg px-5 py-8 first:pl-0 md:px-7 md:py-10 [&:nth-child(3)]:pl-0 md:[&:nth-child(3)]:pl-7">
+          <div className="font-mono text-4xl tracking-tight md:text-5xl">{s.value}</div>
+          <p className="mt-3 max-w-[14rem] text-sm text-muted">{s.label}</p>
         </div>
-        <div className="space-y-2">
-          <h3 className="font-display-lg text-display-lg text-secondary">4</h3>
-          <p className="font-label-caps text-label-caps text-on-surface-variant">Production Apps</p>
-        </div>
-        <div className="space-y-2">
-          <h3 className="font-display-lg text-display-lg text-primary-fixed">7k+</h3>
-          <p className="font-label-caps text-label-caps text-on-surface-variant">Active Users</p>
-        </div>
-        <div className="space-y-2">
-          <h3 className="font-display-lg text-display-lg text-secondary">550+</h3>
-          <p className="font-label-caps text-label-caps text-on-surface-variant">Students Trained</p>
-        </div>
-      </ScrollReveal>
-    </section>
-  );
-};
+      ))}
+    </ScrollReveal>
+  </section>
+);
 
 export default Stats;

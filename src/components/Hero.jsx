@@ -1,44 +1,64 @@
-import React from 'react';
+import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
 import Typewriter from './Typewriter';
 import Terminal from './Terminal';
-import ScrollReveal from './ScrollReveal';
 
 const Hero = () => {
   return (
-    <section className="relative pt-32 pb-20 px-gutter overflow-hidden" id="home">
-      <div className="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Hero Content */}
-        <ScrollReveal className="lg:col-span-7 space-y-8">
-          <div className="space-y-4">
-            <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase">Full Stack Developer</span>
-            <h1 className="font-display-lg text-display-lg text-on-background leading-tight">
-              Eslam Saeed
-            </h1>
-            <div className="min-h-[1.4em]">
-              <Typewriter />
-            </div>
+    <section id="home" className="container-page pt-16 pb-20 md:pt-28 md:pb-28">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="lg:col-span-7">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              Available for work
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin size={13} strokeWidth={1.5} />
+              Cairo, Egypt
+            </span>
           </div>
-          <p className="font-body-lg text-on-surface-variant max-w-xl">
-            Full Stack Developer with 2+ years of freelance experience shipping 4 production web applications that serve 7,000+ active users.
-            I build end to end with React.js, Node.js/Express.js and MySQL/MongoDB — from database design and REST APIs to Linux VPS deployment — and I've taught programming to 550+ students.
+
+          <h1 className="mt-8 font-display text-5xl font-light leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.25rem]">
+            Eslam Saeed builds web apps people use{' '}
+            <em className="font-normal italic text-accent">every day.</em>
+          </h1>
+
+          <div className="mt-6 min-h-[1.6em]">
+            <Typewriter />
+          </div>
+
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
+            Two years of freelance work, four production apps and 7,000+ active users.
+            I work end to end with React.js, Node.js/Express.js and MySQL/MongoDB, from
+            database design and REST APIs to Linux VPS deployment. I&apos;ve also taught
+            programming to 550+ students.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <a href="#projects" className="bg-primary-container text-on-primary-container px-8 py-4 rounded-lg font-bold flex items-center gap-2 hover:shadow-[0_0_20px_rgba(0,245,212,0.4)] transition-all cursor-pointer">
-              View My Work
-              <span className="material-symbols-outlined">arrow_forward</span>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+            >
+              See selected work
+              <ArrowRight
+                size={16}
+                strokeWidth={1.75}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
             </a>
-            <a href="/Eslam_Saeed_CV.pdf" download="Eslam-Saeed-FullStack-Developer-CV.pdf" className="border border-primary-fixed-dim text-primary-fixed-dim px-8 py-4 rounded-lg font-bold backdrop-blur-sm hover:bg-primary/10 transition-all cursor-pointer block">
+            <a
+              href="/Eslam_Saeed_CV.pdf"
+              download="Eslam-Saeed-FullStack-Developer-CV.pdf"
+              className="inline-flex items-center gap-2 border-b border-fg pb-0.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+            >
               Download CV
+              <ArrowDown size={14} strokeWidth={1.75} />
             </a>
           </div>
-        </ScrollReveal>
-        
-        {/* Terminal Window */}
-        <div className="lg:col-span-5 relative">
+        </div>
+
+        <div className="lg:col-span-5">
           <Terminal />
-          {/* Decorative Glows */}
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/20 blur-[80px] -z-10"></div>
-          <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-secondary/20 blur-[80px] -z-10"></div>
         </div>
       </div>
     </section>

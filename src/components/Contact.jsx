@@ -1,6 +1,15 @@
-import React from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
+import SectionHeader from './SectionHeader';
 
 const EMAIL = 'islamsaeed597@gmail.com';
+
+const channels = [
+  { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: 'Phone', value: '+20 102 623 7058', href: 'tel:+201026237058' },
+  { label: 'LinkedIn', value: 'eslam-saeed', href: 'https://www.linkedin.com/in/eslam-saeed-b70955317', external: true },
+  { label: 'GitHub', value: 'islamsaeed597', href: 'https://github.com/islamsaeed597', external: true },
+];
 
 const handleSubmit = (e) => {
   e.preventDefault();
@@ -9,39 +18,64 @@ const handleSubmit = (e) => {
   const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
   window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
-import ScrollReveal from './ScrollReveal';
 
-const Contact = () => {
-  return (
-    <section className="py-section-gap px-gutter" id="contact">
-      <ScrollReveal className="max-w-container-max mx-auto max-w-2xl text-center space-y-12">
-        <div className="space-y-4">
-          <h2 className="font-display-lg text-headline-md text-on-background">Initiate Contact</h2>
-          <p className="text-on-surface-variant font-body-md">Open to full stack roles (onsite in Cairo or remote) and select freelance projects.</p>
-        </div>
-        <form className="glass-card p-8 rounded-2xl space-y-6 text-left" onSubmit={handleSubmit}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <label className="font-code-snippet text-xs text-primary ml-1">USER_NAME</label>
-              <input name="name" className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-3 text-on-surface placeholder:text-surface-variant transition-all outline-none" placeholder="Enter your name" type="text" required/>
-            </div>
-            <div className="space-y-2">
-              <label className="font-code-snippet text-xs text-primary ml-1">USER_EMAIL</label>
-              <input name="email" className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-3 text-on-surface placeholder:text-surface-variant transition-all outline-none" placeholder="email@example.com" type="email" required/>
-            </div>
+const fieldClass =
+  'w-full border-0 border-b border-line bg-transparent px-0 py-3 text-fg placeholder:text-muted/60 outline-none transition-colors focus:border-fg';
+
+const Contact = () => (
+  <section id="contact" className="container-page py-24 md:py-36">
+    <SectionHeader index="05" label="Contact" title="Have a project in mind? Let's talk.">
+      <p>Open to full stack roles, onsite in Cairo or remote, and to selected freelance projects.</p>
+    </SectionHeader>
+
+    <div className="grid gap-16 md:grid-cols-12 md:gap-10">
+      <ScrollReveal className="md:col-span-5">
+        <ul>
+          {channels.map((c) => (
+            <li key={c.label} className="border-t border-line last:border-b">
+              <a
+                href={c.href}
+                {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                className="group flex items-center justify-between gap-4 py-5"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{c.label}</span>
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="truncate transition-colors group-hover:text-accent">{c.value}</span>
+                  <ArrowUpRight size={15} strokeWidth={1.5} className="shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </ScrollReveal>
+
+      <ScrollReveal className="md:col-span-6 md:col-start-7" delay={100}>
+        <form onSubmit={handleSubmit} className="space-y-8">
+          <div className="grid gap-8 sm:grid-cols-2">
+            <label className="block">
+              <span className="text-sm text-muted">Your name</span>
+              <input name="name" type="text" required autoComplete="name" placeholder="Jane Doe" className={fieldClass} />
+            </label>
+            <label className="block">
+              <span className="text-sm text-muted">Email</span>
+              <input name="email" type="email" required autoComplete="email" placeholder="jane@company.com" className={fieldClass} />
+            </label>
           </div>
-          <div className="space-y-2">
-            <label className="font-code-snippet text-xs text-primary ml-1">TRANSMISSION_CONTENT</label>
-            <textarea name="message" className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-3 text-on-surface placeholder:text-surface-variant transition-all outline-none" placeholder="Briefly describe your project or inquiry..." rows="4" required></textarea>
-          </div>
-          <button className="w-full bg-primary-container text-on-primary-container py-4 rounded-lg font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(0,245,212,0.4)] active:scale-[0.98] transition-all cursor-pointer" type="submit">
-            Send Message
-            <span className="material-symbols-outlined">send</span>
+          <label className="block">
+            <span className="text-sm text-muted">What are you working on?</span>
+            <textarea name="message" rows="4" required placeholder="A few lines about the project, timeline and budget." className={`${fieldClass} resize-none`} />
+          </label>
+          <button
+            type="submit"
+            className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-85 cursor-pointer"
+          >
+            Send message
+            <ArrowRight size={16} strokeWidth={1.75} className="transition-transform group-hover:translate-x-0.5" />
           </button>
         </form>
       </ScrollReveal>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Contact;

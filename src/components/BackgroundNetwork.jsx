@@ -1,154 +1,152 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
+/*
+ * Quiet particle field behind the page.
+ * Performance notes (the old version caused the scroll jank):
+ *  - the animation frame is cancelled on unmount (StrictMode used to start two loops)
+ *  - it pauses while the tab is hidden
+ *  - canvas is scaled for the device pixel ratio, particle count is capped
+ *  - colours are read once per theme change, not every frame
+ *  - it is skipped entirely for users who prefer reduced motion
+ */
 const BackgroundNetwork = () => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    let particlesArray = [];
-    
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    const mouse = { x: null, y: null, radius: 140 };
+    const colors = { dot: '', line: '' };
+    let particles = [];
+    let width = 0;
+    let height = 0;
+    let rafId = null;
 
-    const mouse = {
-      x: null,
-      y: null,
-      radius: 150
+    const readColors = () => {
+      const dark = document.documentElement.classList.contains('dark');
+      colors.dot = dark ? 'rgba(236, 231, 222, 0.22)' : 'rgba(29, 27, 24, 0.18)';
+      colors.line = dark ? '223, 122, 75' : '169, 79, 38';
     };
 
-    const handleMouseMove = (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
+    const init = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(Math.round((width * height) / 22000), 70);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 1.2 + 0.6,
+      }));
     };
 
-    const handleMouseLeave = () => {
-      mouse.x = null;
-      mouse.y = null;
-    };
+    const frame = () => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = colors.dot;
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseout', handleMouseLeave);
+      for (const p of particles) {
+        if (p.x > width || p.x < 0) p.vx = -p.vx;
+        if (p.y > height || p.y < 0) p.vy = -p.vy;
 
-    const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      init();
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    class Particle {
-      constructor(x, y, directionX, directionY, size, color) {
-        this.x = x;
-        this.y = y;
-        this.directionX = directionX;
-        this.directionY = directionY;
-        this.size = size;
-        this.color = color;
-      }
-      
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-      }
-      
-      update() {
-        if (this.x > canvas.width || this.x < 0) {
-          this.directionX = -this.directionX;
-        }
-        if (this.y > canvas.height || this.y < 0) {
-          this.directionY = -this.directionY;
-        }
-        
-        // Lightweight mouse repel
         if (mouse.x !== null) {
-          let dx = mouse.x - this.x;
-          let dy = mouse.y - this.y;
-          let distance = Math.sqrt(dx * dx + dy * dy);
-          
-          if (distance < mouse.radius + this.size) {
-            const force = (mouse.radius - distance) / mouse.radius;
-            const dirX = dx / distance;
-            const dirY = dy / distance;
-            
-            // Push away softly
-            this.x -= dirX * force * 1.5;
-            this.y -= dirY * force * 1.5;
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < mouse.radius && dist > 0) {
+            const force = (mouse.radius - dist) / mouse.radius;
+            p.x -= (dx / dist) * force;
+            p.y -= (dy / dist) * force;
           }
         }
-        
-        this.x += this.directionX;
-        this.y += this.directionY;
-        this.draw();
-      }
-    }
 
-    function init() {
-      particlesArray = [];
-      // Less particles for better performance
-      let numberOfParticles = (canvas.height * canvas.width) / 15000;
-      for (let i = 0; i < numberOfParticles; i++) {
-        let size = (Math.random() * 1.5) + 0.5;
-        let x = (Math.random() * ((window.innerWidth - size * 2) - (size * 2)) + size * 2);
-        let y = (Math.random() * ((window.innerHeight - size * 2) - (size * 2)) + size * 2);
-        let directionX = (Math.random() * 0.4) - 0.2;
-        let directionY = (Math.random() * 0.4) - 0.2;
-        let color = 'rgba(0, 245, 212, 0.5)'; 
-        particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-    }
 
-    function connect() {
-      // Connect to mouse ONLY (O(n) complexity instead of O(n^2))
       if (mouse.x !== null) {
-        for (let a = 0; a < particlesArray.length; a++) {
-          let dx = particlesArray[a].x - mouse.x;
-          let dy = particlesArray[a].y - mouse.y;
-          let distance = dx * dx + dy * dy;
-
-          if (distance < 25000) {
-            let opacityValue = 1 - (distance / 25000);
-            ctx.strokeStyle = `rgba(0, 245, 212, ${opacityValue * 0.8})`;
-            ctx.lineWidth = 1;
+        ctx.lineWidth = 0.6;
+        for (const p of particles) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 22000) {
+            ctx.strokeStyle = `rgba(${colors.line}, ${(1 - d2 / 22000) * 0.35})`;
             ctx.beginPath();
-            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
             ctx.stroke();
           }
         }
       }
-    }
 
-    function animate() {
-      requestAnimationFrame(animate);
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      
-      for (let i = 0; i < particlesArray.length; i++) {
-        particlesArray[i].update();
-      }
-      
-      connect();
-    }
+      rafId = requestAnimationFrame(frame);
+    };
 
+    const start = () => {
+      if (rafId === null) rafId = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = null;
+    };
+
+    const onMove = (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    };
+    const onLeave = () => {
+      mouse.x = null;
+      mouse.y = null;
+    };
+    let resizeTimer;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(init, 150);
+    };
+    const onVisibility = () => (document.hidden ? stop() : start());
+
+    const themeObserver = new MutationObserver(readColors);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+    window.addEventListener('resize', onResize);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    readColors();
     init();
-    animate();
+    start();
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseout', handleMouseLeave);
-      window.removeEventListener('resize', handleResize);
+      stop();
+      clearTimeout(resizeTimer);
+      themeObserver.disconnect();
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
   return (
-    <canvas 
-      ref={canvasRef} 
-      className="fixed inset-0 pointer-events-none z-[-2]"
-      style={{ background: '#0a0a0a' }}
-    ></canvas>
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10"
+    />
   );
 };
 

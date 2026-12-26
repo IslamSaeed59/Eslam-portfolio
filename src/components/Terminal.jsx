@@ -1,71 +1,82 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const Terminal = () => {
-  const [content, setContent] = useState([]);
-  
-  useEffect(() => {
-    const codeText = `const eslam = {
+const CODE = `const eslam = {
   role: 'Full Stack Developer',
-  stack: ['React', 'Node.js', 'Express', 'MySQL', 'MongoDB'],
-  deployed: 4,
+  based: 'Cairo, Egypt',
+  stack: ['React', 'Node.js', 'Express',
+          'MySQL', 'MongoDB'],
+  shipped: 4,
   users: '7,000+',
-  available: true
+  available: true,
 };
 
-console.log(\`Ready to build next project\`);`;
+eslam.build('your next project');`;
 
-    let currentText = '';
+const Terminal = () => {
+  const [length, setLength] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? CODE.length : 0
+  );
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
     let i = 0;
-    let isDeleting = false;
+    let deleting = false;
     let timeout;
+    let visible = true;
 
     const loop = () => {
-      if (isDeleting) {
-        if (i > 0) {
-          i--;
-          currentText = codeText.substring(0, i);
-          setContent(currentText);
-          timeout = setTimeout(loop, 10);
+      if (!visible) return;
+      if (deleting) {
+        i = Math.max(0, i - 4);
+        setLength(i);
+        if (i === 0) {
+          deleting = false;
+          timeout = setTimeout(loop, 600);
         } else {
-          isDeleting = false;
-          timeout = setTimeout(loop, 500);
+          timeout = setTimeout(loop, 12);
         }
+      } else if (i < CODE.length) {
+        i = Math.min(CODE.length, i + 2);
+        setLength(i);
+        timeout = setTimeout(loop, 40);
       } else {
-        if (i < codeText.length) {
-          currentText = codeText.substring(0, i + 1);
-          setContent(currentText);
-          i++;
-          timeout = setTimeout(loop, 25);
-        } else {
-          isDeleting = true;
-          timeout = setTimeout(loop, 4000);
-        }
+        deleting = true;
+        timeout = setTimeout(loop, 5000);
       }
     };
 
-    loop();
-    
-    return () => clearTimeout(timeout);
+    // Only animate while on screen, so it never competes with scrolling elsewhere.
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      clearTimeout(timeout);
+      if (visible) loop();
+    });
+    if (ref.current) observer.observe(ref.current);
+
+    return () => {
+      clearTimeout(timeout);
+      observer.disconnect();
+    };
   }, []);
 
   return (
-    <div className="glass-card rounded-xl overflow-hidden terminal-shadow animate-float">
-      {/* Terminal Header */}
-      <div className="bg-surface-container-high px-4 py-2 flex items-center gap-2 border-b border-outline-variant">
-        <div className="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
-        <div className="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
-        <div className="w-3 h-3 rounded-full bg-[#27C93F]"></div>
-        <span className="ml-4 text-xs font-code-snippet text-on-surface-variant">eslam.js</span>
-      </div>
-      
-      {/* Terminal Body */}
-      <div className="p-6 font-code-snippet text-sm bg-surface-container-lowest/80 min-h-[250px] relative overflow-hidden">
-        <pre className="text-on-surface whitespace-pre-wrap font-code-snippet m-0 bg-transparent absolute top-6 left-6 right-6">
-          {content}
-          <span className="animate-pulse bg-on-surface inline-block w-2 h-4 ml-1 align-middle"></span>
-        </pre>
-      </div>
-    </div>
+    <figure
+      ref={ref}
+      className="overflow-hidden rounded-md border border-line bg-bg-soft"
+      aria-label="Code snippet describing Eslam"
+    >
+      <figcaption className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] text-muted">
+        <span>~/eslam.js</span>
+        <span>JavaScript</span>
+      </figcaption>
+      <pre className="m-0 min-h-[300px] overflow-hidden whitespace-pre-wrap p-5 font-mono text-[13px] leading-6 text-fg">
+        {CODE.substring(0, length)}
+        <span className="animate-blink ml-0.5 inline-block h-4 w-[7px] translate-y-[3px] bg-accent" />
+      </pre>
+    </figure>
   );
 };
 
