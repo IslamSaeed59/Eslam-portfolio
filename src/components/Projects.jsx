@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Lock } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import SectionHeader from './SectionHeader';
 
@@ -72,8 +72,8 @@ const projectsData = [
     techStack: ['React.js', 'Firebase', 'Firestore', 'React Router', 'Tailwind CSS', 'Chart.js'],
     categories: ['Full Stack'],
     demoLink: 'https://mizan-pos-app.vercel.app',
-    codeLink: 'https://github.com/islamsaeed597/mizan-pos',
-    codeLabel: 'Source Code'
+    codeLink: '',
+    privateRepo: true
   },
   {
     id: 8,
@@ -89,8 +89,8 @@ const projectsData = [
     techStack: ['React.js', 'Firebase', 'Firestore', 'Leaflet', 'Recharts', 'Tailwind CSS'],
     categories: ['Full Stack'],
     demoLink: 'https://hamaad-logistics.vercel.app',
-    codeLink: 'https://github.com/islamsaeed597/hamaad-logistics',
-    codeLabel: 'Source Code'
+    codeLink: '',
+    privateRepo: true
   },
   {
     id: 9,
@@ -107,8 +107,8 @@ const projectsData = [
     techStack: ['React.js', 'React Router', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
     categories: ['Full Stack'],
     demoLink: 'https://sora-stays-app.vercel.app',
-    codeLink: 'https://github.com/islamsaeed597/sora-stays',
-    codeLabel: 'Source Code'
+    codeLink: '',
+    privateRepo: true
   },
   {
     id: 10,
@@ -125,8 +125,8 @@ const projectsData = [
     techStack: ['React.js', 'Redux Toolkit', 'React Router', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Cloudinary'],
     categories: ['Full Stack', 'E-Commerce'],
     demoLink: 'https://kova-store-app.vercel.app',
-    codeLink: 'https://github.com/islamsaeed597/kova-store',
-    codeLabel: 'Source Code'
+    codeLink: '',
+    privateRepo: true
   },
   {
     id: 11,
@@ -158,38 +158,6 @@ const projectsData = [
     categories: ['E-Commerce'],
     demoLink: '',
     codeLink: 'https://github.com/islamsaeed597/de7ket-baby'
-  },
-  {
-    id: 5,
-    title: 'Leon Template',
-    shortDesc: 'Modern HTML/CSS Landing Page',
-    longDesc: 'A fully responsive, clean, and modern template built with pure HTML5, CSS3, and Vanilla JavaScript, demonstrating strong foundational web design skills and pixel-perfect layout implementation.',
-    images: [
-      '/projects/Leon/Home.webp',
-      '/projects/Leon/servicse.webp',
-      '/projects/Leon/pr.webp'
-    ],
-    stats: 'UI / UX',
-    techStack: ['HTML5', 'CSS3', 'JavaScript'],
-    categories: ['Front-end'],
-    demoLink: 'https://islamsaeed597.github.io/Leon/',
-    codeLink: 'https://github.com/islamsaeed597/Leon'
-  },
-  {
-    id: 6,
-    title: 'Kasper Template',
-    shortDesc: 'Creative HTML/CSS Landing Page',
-    longDesc: 'A responsive and elegantly designed template built with pure HTML and CSS, showcasing a keen eye for layout, typography, and modern UI/UX principles.',
-    images: [
-      '/projects/Kasper/Home.webp',
-      '/projects/Kasper/About.webp',
-      '/projects/Kasper/skills.webp'
-    ],
-    stats: 'UI / UX',
-    techStack: ['HTML5', 'CSS3'],
-    categories: ['Front-end'],
-    demoLink: 'https://islamsaeed597.github.io/Kasper/',
-    codeLink: 'https://github.com/islamsaeed597/Kasper'
   }
 ];
 
@@ -309,7 +277,7 @@ const ProjectRow = ({ project, number, flip }) => {
             {project.techStack.join(' / ')}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium md:mt-auto md:pt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium md:mt-auto md:pt-8">
             {project.demoLink && (
               <a
                 href={project.demoLink}
@@ -331,6 +299,12 @@ const ProjectRow = ({ project, number, flip }) => {
                 {codeLabel}
                 <ArrowUpRight size={15} strokeWidth={1.75} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
+            )}
+            {!project.codeLink && project.privateRepo && (
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-normal text-muted">
+                <Lock size={13} strokeWidth={1.5} />
+                Client project · Private repo
+              </span>
             )}
           </div>
         </div>
