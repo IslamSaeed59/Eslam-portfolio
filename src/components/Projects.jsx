@@ -60,16 +60,16 @@ const projectsData = [
   {
     id: 7,
     title: 'Mizan POS',
-    shortDesc: 'Point of Sale & Inventory',
-    longDesc: 'An Arabic, right-to-left point of sale for a small grocery shop. Sell by search or barcode, track shelf and carton stock, take full or partial returns, keep customer and supplier balances, and read sales and profit reports.',
+    shortDesc: 'Full Stack Point of Sale & Inventory',
+    longDesc: 'A full-stack, Arabic right-to-left point of sale and inventory system for a grocery shop, powered by a Firebase backend (Firestore & Auth). Sell by search or barcode, track shelf and carton stock, handle full or partial returns, manage customer and supplier balances, and review sales and profit reports.',
     images: [
       '/projects/Mizan/dashboard.webp',
       '/projects/Mizan/pos.webp',
       '/projects/Mizan/inventory.webp',
       '/projects/Mizan/reports.webp'
     ],
-    stats: 'Arabic RTL',
-    techStack: ['React.js', 'React Router', 'Tailwind CSS', 'Chart.js'],
+    stats: 'Arabic RTL · Firebase',
+    techStack: ['React.js', 'Firebase', 'Firestore', 'React Router', 'Tailwind CSS', 'Chart.js'],
     categories: ['Full Stack'],
     demoLink: 'https://mizan-pos-app.vercel.app',
     codeLink: 'https://github.com/islamsaeed597/mizan-pos',
@@ -78,15 +78,15 @@ const projectsData = [
   {
     id: 8,
     title: 'Hamaad Logistics',
-    shortDesc: 'Delivery Management Dashboard',
-    longDesc: 'An Arabic operations dashboard for a local courier company, with a separate portal for merchants. Create and assign shipments, manage couriers, follow the fleet on a map, track a waybill and read revenue charts.',
+    shortDesc: 'Full Stack Delivery Management Platform',
+    longDesc: 'A full-stack Arabic operations dashboard and merchant portal for a local courier company, backed by Firebase (Firestore & Auth). Create and assign shipments, manage couriers, follow the fleet on a map, track waybills, and analyze delivery and revenue metrics.',
     images: [
       '/projects/Hamaad/admin.webp',
       '/projects/Hamaad/map.webp',
       '/projects/Hamaad/analytics.webp'
     ],
-    stats: 'Fleet map',
-    techStack: ['React.js', 'Leaflet', 'Recharts', 'Tailwind CSS'],
+    stats: 'Fleet map · Firebase',
+    techStack: ['React.js', 'Firebase', 'Firestore', 'Leaflet', 'Recharts', 'Tailwind CSS'],
     categories: ['Full Stack'],
     demoLink: 'https://hamaad-logistics.vercel.app',
     codeLink: 'https://github.com/islamsaeed597/hamaad-logistics',
