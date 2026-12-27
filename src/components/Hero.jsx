@@ -28,9 +28,9 @@ const Hero = () => {
           </div>
 
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
-            Two years of freelance work, four production apps and 7,000+ active users.
-            I work end to end with React.js, Node.js/Express.js and MySQL/MongoDB, from
-            database design and REST APIs to Linux VPS deployment. I&apos;ve also taught
+            Two years of freelance work, eight production apps and 7,000+ active users.
+            I work end to end with React.js, Node.js/Express.js, MySQL/MongoDB and Firebase,
+            from database design and REST APIs to Linux VPS deployment. I&apos;ve also taught
             programming to 550+ students.
           </p>
 

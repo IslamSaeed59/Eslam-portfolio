@@ -7,15 +7,15 @@ const projectsData = [
   {
     id: 1,
     title: 'ATC Academy',
-    shortDesc: 'LMS & Student Management System',
-    longDesc: 'A multi-tenant academic management platform for a multi-branch academy, with fully isolated data per branch, role-based dashboards for 5 user types (owners, admins, teachers, accountants, students), and modules for courses, scheduling, attendance, financial tracking and real-time notifications.',
+    shortDesc: 'Multi-tenant Academic ERP & LMS',
+    longDesc: 'A multi-tenant academic platform running across 3 branches with isolated per-branch data, role-based dashboards for 5 user types (owners, admins, teachers, accountants, students), an anti-fraud QR attendance system that refreshes every 10 seconds, and full modules for courses, scheduling, installments, payroll, expenses, and real-time notifications on a Linux VPS.',
     images: [
       '/projects/Atc/Home.webp',
       '/projects/Atc/Dashbord.webp',
       '/projects/Atc/Login.webp',
       '/projects/Atc/depatments.webp'
     ],
-    stats: '5,000+ users',
+    stats: '3 branches · 5,000+ users',
     techStack: ['React.js', 'Node.js', 'MySQL', 'Socket.io', 'VPS / JWT'],
     categories: ['Full Stack'],
     demoLink: 'https://lms-atc-academy.com/',
@@ -24,8 +24,8 @@ const projectsData = [
   {
     id: 2,
     title: 'Sheshinstor',
-    shortDesc: 'Comprehensive Women\'s E-Commerce',
-    longDesc: 'An all-in-one e-commerce system dedicated to women\'s fashion and cosmetics. Built as a fully integrated platform, it features a robust multi-role architecture with dedicated portals and workflows for Users, Admins, and Employees.',
+    shortDesc: 'Fashion & Beauty E-Commerce Platform',
+    longDesc: 'A multi-role COD e-commerce platform serving 2,000+ customers and 1,500+ orders, with dedicated portals for shoppers, employees, and admins. Features granular employee permissions, real-time live inventory sync via Socket.io across all connected users to prevent overselling, and Cloudinary media pipelines on a Linux VPS.',
     images: [
       '/projects/Sheshinstor/login.webp',
       '/projects/Sheshinstor/Hero.webp',
@@ -34,7 +34,7 @@ const projectsData = [
       '/projects/Sheshinstor/admin.webp',
       '/projects/Sheshinstor/Loading.webp'
     ],
-    stats: '2,000+ customers',
+    stats: '2,000+ users · 1,500+ orders',
     techStack: ['React.js', 'Express.js', 'MySQL', 'JWT', 'Socket.io', 'VPS'],
     categories: ['Full Stack', 'E-Commerce'],
     demoLink: '',
@@ -43,15 +43,15 @@ const projectsData = [
   {
     id: 3,
     title: 'Rently',
-    shortDesc: 'Smart Rental Platform',
-    longDesc: 'A modern, full-stack rental marketplace platform designed to connect renters and owners. It features Smart KYC with automated Egyptian National ID verification using OCR, an AI chatbot powered by Gemini, real-time chat via WebSockets, and advanced database optimization reducing API response times by ~40%. The live demo has one-click logins and simulates the ID check.',
+    shortDesc: 'Smart Rental Marketplace with AI & KYC',
+    longDesc: 'A live rental marketplace launched in Alexandria connecting renters and owners. Features Smart KYC with OCR extracting name and Egyptian National ID to verify accounts in ~20 seconds, strict email OTP, Google OAuth, an in-app wallet, a Google Gemini AI assistant, Socket.io real-time chat, and MySQL optimizations cutting API response time by ~40%.',
     images: [
       '/projects/Rently/live-home.webp',
       '/projects/Rently/live-search.webp',
       '/projects/Rently/live-product.webp',
       '/projects/Rently/live-login.webp'
     ],
-    stats: '40% faster APIs',
+    stats: '40% faster APIs · 20s KYC',
     techStack: ['React.js', 'Node.js', 'Socket.io', 'Gemini AI', 'OCR'],
     categories: ['SaaS', 'Full Stack'],
     demoLink: 'https://rently-marketplace.vercel.app',
@@ -61,14 +61,14 @@ const projectsData = [
     id: 7,
     title: 'Mizan POS',
     shortDesc: 'Full Stack Point of Sale & Inventory',
-    longDesc: 'A full-stack, Arabic right-to-left point of sale and inventory system for a grocery shop, powered by a Firebase backend (Firestore & Auth). Sell by search or barcode, track shelf and carton stock, handle full or partial returns, manage customer and supplier balances, and review sales and profit reports.',
+    longDesc: 'A production Arabic right-to-left POS and inventory system backed by Firebase (Firestore & Auth), managing 2,500+ SKUs and 1,000+ invoices. Supports barcode/search checkout, automatic shelf-to-carton stock deduction, full/partial returns, thermal receipt printing, customer and supplier credit ledgers, and real-time sales and profit analytics.',
     images: [
       '/projects/Mizan/dashboard.webp',
       '/projects/Mizan/pos.webp',
       '/projects/Mizan/inventory.webp',
       '/projects/Mizan/reports.webp'
     ],
-    stats: 'Arabic RTL · Firebase',
+    stats: '2,500+ SKUs · 1,000+ invoices',
     techStack: ['React.js', 'Firebase', 'Firestore', 'React Router', 'Tailwind CSS', 'Chart.js'],
     categories: ['Full Stack'],
     demoLink: 'https://mizan-pos-app.vercel.app',
@@ -79,13 +79,13 @@ const projectsData = [
     id: 8,
     title: 'Hamaad Logistics',
     shortDesc: 'Full Stack Delivery Management Platform',
-    longDesc: 'A full-stack Arabic operations dashboard and merchant portal for a local courier company, backed by Firebase (Firestore & Auth). Create and assign shipments, manage couriers, follow the fleet on a map, track waybills, and analyze delivery and revenue metrics.',
+    longDesc: 'A production Arabic operations dashboard and merchant portal backed by Firebase (Firestore & Auth), handling 80–160 daily shipments across 10 couriers. Features live courier fleet tracking on Leaflet maps, automated zone-based pricing, real-time waybill tracking, and delivery/revenue analytics.',
     images: [
       '/projects/Hamaad/admin.webp',
       '/projects/Hamaad/map.webp',
       '/projects/Hamaad/analytics.webp'
     ],
-    stats: 'Fleet map · Firebase',
+    stats: '80–160/day · 10 couriers',
     techStack: ['React.js', 'Firebase', 'Firestore', 'Leaflet', 'Recharts', 'Tailwind CSS'],
     categories: ['Full Stack'],
     demoLink: 'https://hamaad-logistics.vercel.app',
@@ -95,15 +95,15 @@ const projectsData = [
   {
     id: 9,
     title: 'SORA Stays',
-    shortDesc: 'Home Booking Site',
-    longDesc: 'A booking site for architect-designed homes. Guests search, filter and compare stays, then book dates with the total worked out as they choose. An admin area covers homes, reservations and payments.',
+    shortDesc: 'Home Booking Platform',
+    longDesc: 'A production MERN booking platform managing 200+ properties. Guests search, filter, and book stays with double-booking date-conflict prevention and automatic per-night pricing, paired with an admin dashboard for properties, reservations, and payments.',
     images: [
       '/projects/Sora/home.webp',
       '/projects/Sora/properties.webp',
       '/projects/Sora/property.webp',
       '/projects/Sora/admin.webp'
     ],
-    stats: 'Guest + admin',
+    stats: '200+ properties',
     techStack: ['React.js', 'React Router', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
     categories: ['Full Stack'],
     demoLink: 'https://sora-stays-app.vercel.app',
@@ -114,14 +114,14 @@ const projectsData = [
     id: 10,
     title: 'KOVA / 26',
     shortDesc: 'Online Clothing Store',
-    longDesc: 'A clothing store with the full shopping flow: catalogue filters, sizes and colours, favourites, promo codes, checkout and order tracking, plus an admin area for products and orders.',
+    longDesc: 'A full-stack MERN clothing store with Redux Toolkit state management and Cloudinary media hosting. Covers size and color variant inventory, catalog filters, favorites, promo codes, checkout, order tracking, and a complete admin panel.',
     images: [
       '/projects/Kova/home.webp',
       '/projects/Kova/catalog.webp',
       '/projects/Kova/product.webp',
       '/projects/Kova/admin.webp'
     ],
-    stats: 'Full checkout',
+    stats: 'Variants · Full checkout',
     techStack: ['React.js', 'Redux Toolkit', 'React Router', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Cloudinary'],
     categories: ['Full Stack', 'E-Commerce'],
     demoLink: 'https://kova-store-app.vercel.app',
@@ -303,7 +303,7 @@ const ProjectRow = ({ project, number, flip }) => {
             {!project.codeLink && project.privateRepo && (
               <span className="inline-flex items-center gap-1.5 font-mono text-xs font-normal text-muted">
                 <Lock size={13} strokeWidth={1.5} />
-                Client project · Private repo
+                Private repository
               </span>
             )}
           </div>

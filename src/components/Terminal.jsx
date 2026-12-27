@@ -4,8 +4,8 @@ const CODE = `const eslam = {
   role: 'Full Stack Developer',
   based: 'Cairo, Egypt',
   stack: ['React', 'Node.js', 'Express',
-          'MySQL', 'MongoDB'],
-  shipped: 4,
+          'MySQL', 'MongoDB', 'Firebase'],
+  shipped: 8,
   users: '7,000+',
   available: true,
 };

@@ -2,7 +2,7 @@ import ScrollReveal from './ScrollReveal';
 
 const stats = [
   { value: '2+', label: 'Years shipping freelance work' },
-  { value: '04', label: 'Apps running in production' },
+  { value: '08', label: 'Apps running in production' },
   { value: '7k+', label: 'Active users across them' },
   { value: '550+', label: 'Students taught to code' },
 ];

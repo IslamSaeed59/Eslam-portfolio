@@ -7,22 +7,22 @@ const jobs = [
     role: 'Freelance Full Stack Developer',
     place: 'Self-employed, multiple clients',
     points: [
-      'Built 8 full-stack web apps for education, e-commerce, rentals, retail and delivery. Four run in production, with 7,000+ active users combined.',
+      'Built and deployed 8 production full-stack web apps for clients across education, e-commerce, rentals, retail and delivery, serving 7,000+ active users combined.',
       {
         lead: 'ATC Academy:',
-        text: 'a platform for a multi-branch academy with 5,000+ users, separate data for each branch and dashboards for 5 roles.',
+        text: 'a multi-tenant platform across 3 branches serving 5,000+ users, with 5 RBAC dashboards, a 10-second rotating QR attendance system, and full financial tracking.',
       },
       {
         lead: 'Rently:',
-        text: 'a rental marketplace with live chat, a Google Gemini assistant and national ID checks. Indexing and server-side pagination cut average API response time by ~40%.',
+        text: 'a live rental marketplace in Alexandria with 20-second OCR national ID verification, strict email OTP, an in-app wallet, Google Gemini AI, and Socket.io chat. Indexing and pagination cut API latency by ~40%.',
       },
       {
         lead: 'Sheshinstor, KOVA, De7ket-baby and SORA Stays:',
-        text: 'three online stores and a home-booking site, each with its own admin area.',
+        text: 'three e-commerce platforms (including 2,000+ customers and 1,500+ orders with real-time Socket.io inventory sync) and a 200+ property booking site with double-booking prevention.',
       },
       {
         lead: 'Mizan POS and Hamaad Logistics:',
-        text: 'Arabic business systems. One runs shop sales, stock and profit reports; the other handles shipments, couriers and merchants.',
+        text: 'Arabic Firebase business systems — a POS managing 2,500+ SKUs and 1,000+ invoices, and a courier platform handling 80–160 daily shipments across 10 couriers with live map tracking.',
       },
       'Handle each project end to end: database design, REST APIs, JWT login and user roles, Fawry payments, and VPS deployment with Nginx, PM2 and SSL.',
     ],
