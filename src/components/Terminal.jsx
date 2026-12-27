@@ -6,7 +6,7 @@ const CODE = `const eslam = {
   stack: ['React', 'Node.js', 'Express',
           'MySQL', 'MongoDB', 'Firebase'],
   shipped: 8,
-  users: '7,000+',
+  users: '10,000+',
   available: true,
 };
 

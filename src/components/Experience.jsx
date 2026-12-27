@@ -7,7 +7,7 @@ const jobs = [
     role: 'Freelance Full Stack Developer',
     place: 'Self-employed, multiple clients',
     points: [
-      'Built and deployed 8 production full-stack web apps for clients across education, e-commerce, rentals, retail and delivery, serving 7,000+ active users combined.',
+      'Built and deployed 8 production full-stack web apps for clients across education, e-commerce, rentals, retail and delivery, serving 10,000+ active users combined.',
       {
         lead: 'ATC Academy:',
         text: 'a multi-tenant platform across 3 branches serving 5,000+ users, with 5 RBAC dashboards, a 10-second rotating QR attendance system, and full financial tracking.',
